@@ -36,13 +36,13 @@ SIMPLE_JWT = {
 
 # Installed applications
 INSTALLED_APPS = [
+    "corsheaders",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-
     "corsheaders",
 
     "rest_framework",
@@ -53,13 +53,12 @@ INSTALLED_APPS = [
 
 # Middleware
 MIDDLEWARE = [
+
     "django.middleware.security.SecurityMiddleware",
-
+    "django.middleware.security.SecurityMiddleware",
     "corsheaders.middleware.CorsMiddleware",
-
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
-
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
@@ -99,11 +98,15 @@ DATABASES = {
         "NAME": os.getenv("DB_NAME"),
         "USER": os.getenv("DB_USER"),
         "PASSWORD": os.getenv("DB_PASSWORD"),
-        "HOST": os.getenv("DB_HOST", "127.0.0.1"),
+        "HOST": os.getenv("DB_HOST") or None,
         "PORT": os.getenv("DB_PORT", "3306"),
     }
 }
-
+print("DATABASE DIAGNOSTICS:")
+print("DB_HOST:", repr(os.getenv("DB_HOST")))
+print("DB_PORT:", repr(os.getenv("DB_PORT")))
+print("DB_NAME exists:", bool(os.getenv("DB_NAME")))
+print("DB_USER exists:", bool(os.getenv("DB_USER")))
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
@@ -170,3 +173,15 @@ REST_FRAMEWORK = {
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
 ]
+
+# =====================================
+# CORS CONFIGURATION
+# =====================================
+
+# STEP 6: Allow React frontend
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+]
+
+# STEP 7: Apply CORS only to API routes
+CORS_URLS_REGEX = r"^/api/.*$"
